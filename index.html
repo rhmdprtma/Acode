@@ -33,7 +33,6 @@ button{color:inherit;cursor:pointer}
 .brand-mark{width:31px;height:31px;border-radius:8px;background:linear-gradient(140deg,#bd8cff,#7041b8);display:grid;place-items:center;font-weight:800;color:white;font-size:12px;flex-shrink:0}
 .brand-name{font-size:15px;font-weight:700;white-space:nowrap}
 .brand-sub{font-size:10px;color:var(--muted);margin-top:2px}
-/* FIX by Tama-ID: badge by Tama-ID di kiri atas biar lebih keliatan */
 .brand-by{font-size:9px;background:var(--accent2);color:#fff;padding:2px 6px;border-radius:20px;margin-left:5px;font-weight:700;vertical-align:middle}
 .top-actions{display:flex;gap:2px;align-items:center}
 .main{display:flex;flex:1;min-height:0;position:relative}
@@ -60,7 +59,6 @@ button{color:inherit;cursor:pointer}
 .tab.active{background:var(--bg);color:var(--text);border-top:2px solid var(--accent)}
 .tab-title{overflow:hidden;text-overflow:ellipsis}
 .tab-close{font-size:15px;opacity:.7;margin-left:auto}
-/* FIX 1: toolbar yang numpuk Preview & Run - dibikin wrap biar gak ketumpuk di HP */
 .toolbar{min-height:43px;height:auto;display:flex;align-items:center;gap:4px;padding:6px 7px;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;flex-shrink:0;scrollbar-width:none;flex-wrap:wrap}
 .toolbar::-webkit-scrollbar{display:none}
 .tool{height:32px;min-width:34px;padding:0 9px;border:0;border-radius:6px;background:transparent;color:var(--muted);font-size:13px;white-space:nowrap;flex-shrink:0}
@@ -81,15 +79,13 @@ button{color:inherit;cursor:pointer}
 li.CodeMirror-hint-active{background:var(--accent2);color:#fff}
 .preview-pane{display:none;position:absolute;inset:0;background:white;z-index:5;flex-direction:column}
 .preview-pane.show{display:flex}
-.preview-head{height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;background:var(--panel);color:var(--text);font-size:12px}
+.preview-head{height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;background:var(--panel);color:var(--text);font-size:12px;flex-shrink:0}
 .preview-head button{border:0;background:var(--panel3);border-radius:5px;padding:6px 10px}
 .preview-pane iframe{border:0;flex:1;width:100%;background:white}
-/* FIX 2: console yang ketindihan status bar - dikasih margin & tinggi aman */
 .console{height:118px;flex-shrink:0;background:#141219;border-top:1px solid var(--line);display:flex;flex-direction:column;margin-bottom:2px}
 .console.collapsed{height:34px}
 .console-head{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:11px;color:var(--muted);border-bottom:1px solid #302b37;flex-shrink:0}
 .console-body{overflow:auto;padding:6px 10px;font:11px/1.55 Consolas,monospace;color:#cfc5dc;flex:1;min-height:0}
-/* FIX 3: input terminal & tombol Send yang ketutupan - dibikin flex yang bener, tombol gak kepotong */
 .terminal-row{display:flex;gap:6px;padding:6px 8px;border-top:1px solid #302b37;align-items:center;flex-shrink:0;background:#141219}
 .terminal-row span{flex-shrink:0}
 .terminal-input{flex:1;min-width:0;background:#211e28;color:#eeeaf4;border:1px solid #393442;border-radius:5px;padding:7px 8px;font:11px monospace;outline:none}
@@ -98,7 +94,6 @@ li.CodeMirror-hint-active{background:var(--accent2);color:#fff}
 .log-error{color:var(--red)}.log-ok{color:var(--green)}.log-info{color:#c6b5e5}
 .statusbar{height:25px;flex-shrink:0;background:#25212c;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 9px;font:10px Consolas,monospace;color:var(--muted);gap:8px}
 .status-left,.status-right{display:flex;gap:10px;white-space:nowrap;overflow:hidden}
-/* FIX 4: bottom nav yang nempel status bar - dikasih safe-area & border jelas */
 .mobile-nav{height:52px;flex-shrink:0;display:none;background:var(--panel);border-top:1px solid var(--line);justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom);padding-top:2px}
 .nav-btn{border:0;background:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:48px;padding:4px 0}
 .nav-btn span{font-size:18px}
@@ -126,7 +121,6 @@ li.CodeMirror-hint-active{background:var(--accent2);color:#fff}
   .console{height:118px}
   .toolbar{min-height:44px;padding:5px}
   .tab{min-width:92px;padding:0 9px}
-  /* Di HP, tombol Preview & Run dibikin lebih kecil biar gak numpuk */
   .tool.run,.tool.run-code{padding:0 10px;font-size:12px}
 }
 </style>
@@ -175,8 +169,8 @@ li.CodeMirror-hint-active{background:var(--accent2);color:#fff}
       <div class="editor-wrap">
         <div class="editor-pane"><textarea id="codeEditor"></textarea></div>
         <div class="preview-pane" id="previewPane">
-          <div class="preview-head"><span>Preview · Tama-ID</span><div><button id="refreshPreview">↻ Refresh</button> <button id="closePreview">✕ Close</button></div></div>
-          <iframe id="previewFrame" title="Live preview" sandbox="allow-scripts allow-forms allow-modals allow-popups"></iframe>
+          <div class="preview-head"><span id="previewTitle">Preview · Tama-ID</span><div><button id="refreshPreview">↻ Refresh</button> <button id="closePreview">✕ Close</button></div></div>
+          <iframe id="previewFrame" title="Live preview" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-camera allow-microphone"></iframe>
         </div>
       </div>
       <section class="console" id="console">
@@ -219,6 +213,7 @@ li.CodeMirror-hint-active{background:var(--accent2);color:#fff}
   <button class="btn" style="width:100%;margin:3px 0" id="downloadCurrent">⇩ Download current file</button>
   <button class="btn" style="width:100%;margin:3px 0" id="renameCurrent">✎ Rename current file</button>
   <button class="btn" style="width:100%;margin:3px 0" id="deleteCurrent">⌫ Delete current file</button>
+  <button class="btn" style="width:100%;margin:3px 0" id="openInNewTab">↗ Buka di Tab Baru (buat kamera)</button>
   <button class="btn" style="width:100%;margin:3px 0" id="aboutBtn">ⓘ About Tama-ID</button>
   <div class="dialog-actions"><button class="btn" data-close="moreDialog">Close</button></div>
 </div>
@@ -306,7 +301,6 @@ const editor = CodeMirror.fromTextArea($('codeEditor'), {
   mode: 'htmlmixed',
   theme: 'material-darker',
   lineNumbers: true,
-  // FIX 5: tadinya false bikin kode kepotong di HP, sekarang true biar wrap
   lineWrapping: true,
   indentUnit: 2,
   tabSize: 2,
@@ -481,23 +475,47 @@ function deleteCurrent() {
   editor.setValue(files[active]);editor.setOption('mode',extMode(active));
   closeAllDialogs();render();persist();toast('File dihapus');
 }
+// ===== FIX UTAMA BUNG: Preview sekarang ngikutin file yang aktif, bukan index.html terus =====
 function makePreview() {
   files[active]=editor.getValue();
-  const htmlName=files['index.html']!==undefined?'index.html':Object.keys(files).find(n=>/\.html?$/i.test(n));
-  if(!htmlName){toast('Buat file HTML untuk menjalankan preview');return;}
+  // Kalau file aktif udah HTML, preview file itu. Kalau bukan HTML (misal JS/CSS), baru cari index.html
+  let htmlName = '';
+  if(active.endsWith('.html') || active.endsWith('.htm')){
+    htmlName = active;
+  } else if(files['index.html']!==undefined){
+    htmlName = 'index.html';
+  } else {
+    htmlName = Object.keys(files).find(n=>/\.html?$/i.test(n));
+  }
+  if(!htmlName){toast('Buat file HTML dulu untuk preview');return;}
   let html=files[htmlName];
-  const css=files['style.css']||'';
-  const js=files['script.js']||'';
-  const cssTag='<style>\n'+css+'\n</style>';
-  const jsTag='<script>\n'+js.replace(/<\/script/gi,'<\\/script')+'\n<\/script>';
-  if(/<\/head>/i.test(html)) html=html.replace(/<\/head>/i,cssTag+'\n</head>');
-  else html=cssTag+html;
-  if(js && /<\/body>/i.test(html)) html=html.replace(/<\/body>/i,jsTag+'\n</body>');
-  else if(js) html+=jsTag;
-  $('previewFrame').srcdoc=html;
+  // Kalau yang di-preview bukan index.html, jangan campur style.css/script.js biar murni file itu aja
+  let finalHtml = html;
+  if(htmlName==='index.html'){
+    const css=files['style.css']||'';
+    const js=files['script.js']||'';
+    const cssTag='<style>\n'+css+'\n</style>';
+    const jsTag='<script>\n'+js.replace(/<\/script/gi,'<\\/script')+'\n<\/script>';
+    if(/<\/head>/i.test(finalHtml)) finalHtml=finalHtml.replace(/<\/head>/i,cssTag+'\n</head>');
+    else finalHtml=cssTag+finalHtml;
+    if(js && /<\/body>/i.test(finalHtml)) finalHtml=finalHtml.replace(/<\/body>/i,jsTag+'\n</body>');
+    else if(js) finalHtml+=jsTag;
+  }
+  $('previewFrame').srcdoc=finalHtml;
+  $('previewTitle').textContent = 'Preview · ' + htmlName + ' · Tama-ID';
   $('previewPane').classList.add('show');
   $('console').classList.add('collapsed');
+  closeDrawer(); // FIX: drawer ketutup biar gak nutupin preview kayak di screenshot lu
   persist();log('Preview dijalankan dari '+htmlName,'ok');
+  toast('Preview: '+htmlName);
+}
+function openInNewTab(){
+  files[active]=editor.getValue();
+  const blob = new Blob([files[active]], {type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  window.open(url, '_blank');
+  closeAllDialogs();
+  toast('Dibuka di tab baru - izinin kamera di sana');
 }
 function updateCursor() {
   const cur=editor.getCursor();
@@ -594,7 +612,7 @@ function runActiveCode(){
   if(ext==='js'||ext==='mjs'){
     const src=editor.getValue().replace(/<\/script/gi,'<\\/script');
     $('previewFrame').srcdoc='<pre id="out" style="white-space:pre-wrap;font:13px monospace"></pre><script>const out=document.getElementById("out");console.log=(...a)=>out.textContent+=a.join(" ")+"\\n";console.error=(...a)=>out.textContent+=a.join(" ")+"\\n";try{'+src+'}catch(e){out.textContent+=e.stack||e}</scr'+'ipt>';
-    $('previewPane').classList.add('show');log('JavaScript dijalankan di preview sandbox.','ok');return;
+    $('previewPane').classList.add('show');$('previewTitle').textContent='Preview · '+active+' · Tama-ID';closeDrawer();log('JavaScript dijalankan di preview sandbox.','ok');return;
   }
   toast('Run tersedia untuk .py, .js, dan file HTML');
 }
@@ -620,10 +638,10 @@ function initEvents() {
   $('filePicker').onchange=e=>{importFiles(e.target.files);e.target.value='';};
   $('downloadAllBtn').onclick=async()=>{files[active]=editor.getValue();if(!window.JSZip){toast('Library ZIP belum termuat');return;}const zip=new JSZip();Object.entries(files).forEach(([n,c])=>zip.file(n,c));try{const blob=await zip.generateAsync({type:'blob'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Tama-ID-Project.zip';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('Project ZIP berhasil dibuat');}catch(e){log('Export ZIP gagal: '+e.message,'error');}};
   $('newFolderBtn').onclick=addFolder;
-  // FIX 6: folderPicker tadinya gak kepake, sekarang beneran jalan + gak bikin path aneh
   $('folderPicker').onchange=e=>{[...e.target.files].forEach(file=>{const reader=new FileReader();reader.onload=()=>{const key=file.webkitRelativePath||file.name; files[key]=String(reader.result||'');render();persist();};reader.readAsText(file);});e.target.value='';};
   $('settingsBtn').onclick=()=>openDialog('settingsDialog');
   $('moreBtn').onclick=openMore;$('downloadCurrent').onclick=()=>{downloadCurrent();closeAllDialogs();};
+  $('openInNewTab').onclick=openInNewTab;
   $('renameCurrent').onclick=()=>{pendingAction='rename';$('fileDialogTitle').textContent='Rename file';$('fileNameInput').value=active;closeAllDialogs();openDialog('fileDialog');};
   $('deleteCurrent').onclick=deleteCurrent;$('aboutBtn').onclick=()=>{closeAllDialogs();alert('Tama-ID Code Editor\nVersi 2.0\nDibuat oleh Tama-ID.');};
   $('createFileConfirm').onclick=createOrRename;
